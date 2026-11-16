@@ -22,6 +22,7 @@ npm run dev          # desarrollo; npm run build && npm start para el bundle
 | Carpeta | Qué tiene |
 |---|---|
 | `src/main/` | El proceso principal: el proyecto (árbol, leer y escribir ficheros), los procesos (compilar, arrancar, parar), la terminal, las capturas de ventanas y el observador |
+| `src/shared/` | Los textos de la interfaz en inglés y español (`i18n.js`), que usan el proceso principal y la ventana |
 | `src/preload/` | El puente acotado entre la ventana y el proceso principal (aislamiento de contexto, renderer en sandbox) |
 | `src/renderer/` | La interfaz: editor, explorador, paneles y la pestaña «Comparar» |
 
@@ -32,12 +33,14 @@ npm run dev          # desarrollo; npm run build && npm start para el bundle
 - **Compilar y ejecutar:** «Compilar» es `scripts/dev.sh build`. «Ejecutar» es `scripts/studio-run.sh`: compila
   `dwe-game` y `dwx`, actualiza la caché del disco que dice `disc_image` en `dev-assets.yaml`, monta una raíz de
   contenido con esa base y los paquetes del repositorio (sin tocar `content/base`) y arranca el juego con
-  `--tuning --dev-assets` y el overlay de depuración ([assets de desarrollo](../../architecture/assets-de-desarrollo.md)).
+  `--tuning --dev-assets` y el overlay de depuración ([assets de desarrollo](../../architecture/development-assets.md)).
 - **Referencia:** abre en solo lectura la copia local del decomp (`DWE_DECOMP`); nunca la copia ni la cambia.
 - **Comparar:** captura la ventana de un emulador con el disco del jugador y la de `dwe-game`, una junto a otra. Cada
   20 s guarda muestras (fotogramas y logs) en `.dwe-studio/observer/`, que no entra en git, y puede enviar a las
   ventanas secuencias cortas de botones escritas en `control/pending.json`. «Capturar movimiento» guarda 2 s de
   fotogramas de cada juego para comparar animaciones.
+- **Idioma:** la interfaz y sus mensajes están en inglés o español. `DWE_STUDIO_LANG` (`es` o `en`) lo elige; sin ella,
+  Studio usa el idioma del sistema (inglés si no es ninguno).
 
 Las partidas que lanzó siguen abiertas al cerrar Studio; al volver, las encuentra por su PID y vuelve a adjuntar sus
 logs. Solo para procesos que lanzó él.
@@ -46,8 +49,8 @@ logs. Solo para procesos que lanzó él.
 
 - La captura y el envío de botones a otra ventana solo funcionan en Linux con X11.
 - La terminal es un shell sin PTY: no sirve para programas interactivos de pantalla completa.
-- No depura por línea ni inspecciona el estado del juego; para eso están el [control remoto](../../guides/control-remoto.md)
-  y la [traza de estado](../../guides/traza-de-estado.md).
+- No depura por línea ni inspecciona el estado del juego; para eso están el [control remoto](../../guides/remote-control.md)
+  y la [traza de estado](../../guides/state-trace.md).
 - No tiene tests automáticos.
 
 `apps/studio-vscode/index.html` es la maqueta en HTML de la interfaz con la que empezó (prueba de concepto).
